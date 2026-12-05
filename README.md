@@ -168,7 +168,7 @@ mock 示例（`content/mock/partner_match.json` 未随仓提供，字段形状�
 
 - 仓库：<https://github.com/liaoyuqing/clawhunt-2279-partner-portraits>
 - 默认分支：`main`
-- 交付内容基线提交：`f4878d202f0389262af25daa7cc3a956b7db5d14`（docx、pdf、脚本与 `docs/checks/` 证据均在该提交定稿；此后仅本 README 的文字有修订）
+- 交付内容基线提交：`2494df9fc22dbaa47b363b25e49ef84a46e48aa7`（docx、pdf、脚本与 `docs/checks/` 证据均在该提交定稿；此后仅本 README 的文字有修订）
 - 文件数：32（不含目录条目，当前 `main`）
 - 当前 HEAD 与文件数可用 `git ls-remote` 或 GitHub 页面复核；基线提交与当前 HEAD 的产物字节一致，见下节远端一致性复核
 - 匿名可读：codeload 归档与 raw README 均实测 200，见 `docs/checks/anonymous-access.txt`
@@ -181,4 +181,4 @@ tar.exe -xzf repo.tar.gz -C .
 python scripts/compare_remote.py ./clawhunt-2279-partner-portraits-main
 ```
 
-预期 `结论: PASS，本地与远端交付内容一致`。docx 二进制含构建时间戳，因此比对的是正文与表格文本（6056 字符），不比对字节。
+预期 `结论: PASS，本地与远端交付内容一致`。docx 二进制含构建时间戳，因此比对的是正文与表格文本（6055 字符），不比对字节。
