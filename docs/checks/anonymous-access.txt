@@ -1,12 +1,12 @@
 ====================================================================
 匿名可读性实测（请求不带任何凭据）
 ====================================================================
-时间: 2026-12-05 22:20:57 +0800
+时间: 2026-12-05 22:31:11 +0800
 仓库: https://github.com/liaoyuqing/clawhunt-2279-partner-portraits
 
 [1] codeload tar.gz 分支归档
   请求: https://codeload.github.com/liaoyuqing/clawhunt-2279-partner-portraits/tar.gz/refs/heads/main
-  结果: HTTP 200，2103893 字节（通道: urllib 第 1 次）
+  结果: HTTP 200，2104544 字节（通道: urllib 第 1 次）
   判定: PASS 匿名可下载
 
 [2] raw.githubusercontent.com README.md
