@@ -1,7 +1,7 @@
 ﻿============================================================
 渲染 PDF 为逐页 PNG
 ============================================================
-源文件: deliverables\partner-portraits-and-boundaries.pdf（11 页，877.3 KB）
+源文件: deliverables\partner-portraits-and-boundaries.pdf（11 页，876.8 KB）
 DPI: 96  ->  缩放 1.333
 
   page-01.png       794x1123    71.8 KB  文本 370 字符
@@ -11,10 +11,10 @@ DPI: 96  ->  缩放 1.333
   page-05.png       794x1123   145.3 KB  文本 860 字符
   page-06.png       794x1123   158.0 KB  文本 949 字符
   page-07.png       794x1123   108.8 KB  文本 586 字符
-  page-08.png       794x1123   105.1 KB  文本 585 字符
+  page-08.png       794x1123   104.9 KB  文本 584 字符
   page-09.png       794x1123   100.0 KB  文本 602 字符
   page-10.png       794x1123    79.6 KB  文本 436 字符
   page-11.png       794x1123    58.9 KB  文本 387 字符
 
-共 11 张，合计 1222.5 KB，输出目录 docs\checks\render
+共 11 张，合计 1222.3 KB，输出目录 docs\checks\render
 结论: PASS，全部页面渲染成功
