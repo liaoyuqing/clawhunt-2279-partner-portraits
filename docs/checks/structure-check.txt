@@ -5,8 +5,8 @@
 [1] 文件存在性
   [PASS] docx 存在: deliverables/partner-portraits-and-boundaries.docx
   [PASS] pdf 存在: deliverables/partner-portraits-and-boundaries.pdf
-       docx 字节数: 50286
-       pdf  字节数: 897864
+       docx 字节数: 50280
+       pdf  字节数: 898361
 
 [2] AC1 三类伙伴各一张画像卡
   [PASS] 五栏目画像表数量 == 3

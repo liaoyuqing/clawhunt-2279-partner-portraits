@@ -6,7 +6,7 @@ AC3 自检 · 真实机构名称黑名单扫描
 
 [1] 扫描目标
   [PASS] 存在待扫描 docx（deliverables/*.docx）
-       - deliverables\partner-portraits-and-boundaries.docx (50286 字节)
+       - deliverables\partner-portraits-and-boundaries.docx (50280 字节)
        - README.md (10361 字节)
        - docs\partner-portraits.md (16548 字节)
 
