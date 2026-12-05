@@ -1,21 +1,21 @@
 ====================================================================
 匿名可读性实测（请求不带任何凭据）
 ====================================================================
-时间: 2026-12-05 21:44:02 +0800
+时间: 2026-12-05 21:49:46 +0800
 仓库: https://github.com/liaoyuqing/clawhunt-2279-partner-portraits
 
 [1] codeload tar.gz 分支归档
   请求: https://codeload.github.com/liaoyuqing/clawhunt-2279-partner-portraits/tar.gz/refs/heads/main
-  结果: HTTP 200，956734 字节（通道: urllib 第 1 次）
+  结果: HTTP 200，2102737 字节（通道: urllib 第 1 次）
   判定: PASS 匿名可下载
 
 [2] raw.githubusercontent.com README.md
   请求: https://raw.githubusercontent.com/liaoyuqing/clawhunt-2279-partner-portraits/main/README.md
-  结果: HTTP 200，7804 字节（通道: curl 回退（urllib 连续 3 次失败: URLError(ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))））
+  结果: HTTP 200，9247 字节（通道: curl 回退第 1 轮（urllib 连续 4 次失败: URLError(ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))））
   判定: PASS 匿名可读
 
 [3] 压缩包内容抽样
-  文件条目数: 24
+  文件条目数: 40
   抽样前 10 条:
     clawhunt-2279-partner-portraits-main
     clawhunt-2279-partner-portraits-main/.gitignore
@@ -32,9 +32,9 @@
 
 [4] README 内容与本地一致
   README 首行: # clawhunt-2279-partner-portraits
-  远端字符数: 4779 / 本地字符数: 5731
-  判定: FAIL
+  远端字符数: 5731 / 本地字符数: 5731
+  判定: PASS 内容一致
 
 ====================================================================
-结论: FAIL，失败项: readme-content
+结论: PASS，codeload 与 raw 均匿名 200，归档含全部交付物，README 与本地一致
 ====================================================================

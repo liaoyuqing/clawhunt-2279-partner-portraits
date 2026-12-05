@@ -51,25 +51,29 @@ def get(url, timeout=60):
 
 def get_via_curl(url, timeout=60):
     """回退通道：本机到 raw.githubusercontent.com 的 TLS 连接偶发被重置，
-    而 curl 走同一路径能稳定成功。两条通道都是不带凭据的匿名请求。"""
+    而 curl 走同一路径通常能成功。两条通道都是不带凭据的匿名请求。"""
     import subprocess
     import tempfile
 
-    fd, tmp = tempfile.mkstemp(suffix=".bin")
-    os.close(fd)
-    try:
-        proc = subprocess.run(
-            ["curl.exe", "-sS", "--max-time", str(timeout), "-o", tmp,
-             "-w", "%{http_code}", url],
-            capture_output=True, text=True, encoding="utf-8", errors="replace")
-        code = (proc.stdout or "").strip()
-        body = Path(tmp).read_bytes()
-        return int(code) if code.isdigit() else 0, body, 0.0
-    finally:
-        Path(tmp).unlink(missing_ok=True)
+    for extra in ([], ["--http1.1"], ["--tlsv1.2", "--http1.1"]):
+        fd, tmp = tempfile.mkstemp(suffix=".bin")
+        os.close(fd)
+        try:
+            proc = subprocess.run(
+                ["curl.exe", "-sS", "--max-time", str(timeout), "-o", tmp,
+                 "-w", "%{http_code}"] + extra + [url],
+                capture_output=True, text=True, encoding="utf-8", errors="replace")
+            code = (proc.stdout or "").strip()
+            body = Path(tmp).read_bytes()
+            if code == "200" and body:
+                return 200, body, 0.0
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+        time.sleep(2)
+    return 0, b"", 0.0
 
 
-def fetch(url, timeout=60, retries=3):
+def fetch(url, timeout=60, retries=4, rounds=3):
     """先直连，失败则重试，最后回退到 curl；返回 (status, body, 通道说明)。"""
     last = None
     for attempt in range(1, retries + 1):
@@ -80,10 +84,12 @@ def fetch(url, timeout=60, retries=3):
         except Exception as exc:  # 连接被重置等
             last = exc
             time.sleep(1.5 * attempt)
-    status, body, _ = get_via_curl(url, timeout=timeout)
-    if status == 200:
-        return status, body, "curl 回退（urllib 连续 %d 次失败: %r）" % (retries, last)
-    return status, body, "curl 回退"
+    for rnd in range(1, rounds + 1):
+        status, body, _ = get_via_curl(url, timeout=timeout)
+        if status == 200:
+            return status, body, "curl 回退第 %d 轮（urllib 连续 %d 次失败: %r）" % (rnd, retries, last)
+        time.sleep(2)
+    return 0, b"", "curl 回退 %d 轮均失败" % rounds
 
 
 def main():

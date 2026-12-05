@@ -37,4 +37,4 @@ tests/test_structure.py::test_behavior_matrix PASSED                     [ 92%]
 tests/test_structure.py::test_no_placeholder_words PASSED                [ 96%]
 tests/test_structure.py::test_selfcheck_scripts_pass PASSED              [100%]
 
-============================= 28 passed in 1.59s ==============================
+============================= 28 passed in 1.83s ==============================
