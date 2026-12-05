@@ -19,7 +19,9 @@
 | `scripts/export_markdown.py` | 生成 Markdown |
 | `scripts/check_structure.py` | 结构自检：3 张卡 × 5 栏目 + 边界说明齐备 |
 | `scripts/check_real_names.py` | AC3 自检：真实机构名黑名单零命中 |
-| `docs/checks/` | 上述两次自检与测试的真实输出（证据） |
+| `scripts/verify_anonymous_access.py` | 匿名可读性实测：codeload 归档 + raw README 均需 200 |
+| `scripts/render_preview.py` | 把 PDF 渲染成逐页 PNG，供版式目检 |
+| `docs/checks/` | 上述自检、测试与匿名可读性实测的真实输出（证据） |
 
 ## 文档结构
 
@@ -51,10 +53,10 @@ python -m pip install "python-docx==1.2.0" "pytest==8.4.2"
 ## 一行复现
 
 ```powershell
-python scripts/build_docx.py; python scripts/export_markdown.py; python scripts/check_structure.py; python scripts/check_real_names.py; python -m pytest tests -q
+python scripts/build_docx.py; python scripts/export_markdown.py; python scripts/check_structure.py; python scripts/check_real_names.py; python -m pytest tests -q; python scripts/verify_anonymous_access.py
 ```
 
-预期：前两条重建 docx 与 md；两条自检打印 `结论: PASS`；pytest 输出 `25 passed`。
+预期：前两条重建 docx 与 md；两条自检打印 `结论: PASS`；pytest 输出 `28 passed`；最后一条打印 `结论: PASS，codeload 与 raw 均匿名 200`（需要能访问外网，离线环境可跳过）。
 
 （`build_docx.py` 会覆盖 `deliverables/*.docx`；PDF 需在 Word 生成后另行转换，见下节。）
 
@@ -75,15 +77,18 @@ python -m pytest tests -q
 | 测试文件 | 覆盖内容 |
 | --- | --- |
 | `tests/test_structure.py` | 交付物存在且体积合理；3 张画像卡；每卡栏目顺序恰为 5 个且内容 >= 20 字；每卡边界栏含否定式约束；第 5 章六条原则表、8×4 行为矩阵、P/F 取值合法；全文无占位词；两条自检脚本退出码 0 |
-| `tests/test_real_names.py` | 黑名单 >= 40 条；docx 正文/表格/页眉页脚零命中；5 个虚构机构名在位；虚构声明在位；无手机号与邮箱样式；README 同样零命中 |
+| `tests/test_real_names.py` | 黑名单 >= 40 条；docx 正文/表格/页眉页脚零命中；5 个虚构机构名在位；虚构声明在位；无手机号与邮箱样式；README、Markdown 源、PDF 抽文同样零命中 |
 
 黑名单夹具在 `tests/fixtures/real_name_blacklist.txt`（51 条，覆盖头部投资机构、银行券商、四大会计师事务所与头部律所、大型园区运营方、常见互联网品牌）。它是**检查夹具，不是交付内容**，也不进入 docx。
 
 自检输出落在 `docs/checks/`：
 
-- `docs/checks/structure-check.txt`
-- `docs/checks/real-name-check.txt`
-- `docs/checks/pytest.txt`
+- `docs/checks/structure-check.txt`（结构自检，AC1/AC2）
+- `docs/checks/real-name-check.txt`（真实机构名扫描，AC3）
+- `docs/checks/pytest.txt`（pytest -v 全量输出）
+- `docs/checks/anonymous-access.txt`（codeload / raw 匿名 200 实测）
+- `docs/checks/render-preview.txt`（逐页渲染日志）
+- `docs/checks/render/`（全部 11 页的渲染图，用于版式目检）
 
 ## 目录结构
 
@@ -102,7 +107,9 @@ python -m pytest tests -q
 │   ├── build_docx.py                 # JSON -> docx
 │   ├── export_markdown.py            # JSON -> Markdown
 │   ├── check_structure.py            # 结构自检（AC1 / AC2）
-│   └── check_real_names.py           # 真实机构名自检（AC3）
+│   ├── check_real_names.py           # 真实机构名自检（AC3）
+│   ├── verify_anonymous_access.py    # 匿名可读性实测（codeload + raw）
+│   └── render_preview.py             # PDF -> 逐页 PNG
 └── tests/
     ├── fixtures/real_name_blacklist.txt
     ├── test_structure.py
@@ -126,7 +133,7 @@ python -m pytest tests -q
 - `conflict_flag` 为布尔；`handled_hours` 为整数小时，用于 5.3 流程的 24 小时与 7 日两个节点度量。
 - 时间字段统一 UTC ISO 8601；金额若后续纳入，一律以「分」存整数（本单无金额字段）。
 
-mock 示例（`assets/mock/partner_match.json` 未随仓提供，字段形状如下）：
+mock 示例（`content/mock/partner_match.json` 未随仓提供，字段形状如下）：
 
 ```json
 {
@@ -139,6 +146,14 @@ mock 示例（`assets/mock/partner_match.json` 未随仓提供，字段形状如
   "handled_hours": 6
 }
 ```
+
+## 验收标准对照
+
+| 验收标准 | 满足位置 | 判据命令 | 预期 |
+| --- | --- | --- | --- |
+| AC1 三类伙伴各一张画像卡 | 第 2/3/4 章，各含一张 5 栏目表 | `python scripts/check_structure.py` | `五栏目画像表数量 == 3` PASS |
+| AC2 每类都写明合作边界 | 每卡第 5 栏目 + 第 5 章六原则/矩阵/流程 | `python scripts/check_structure.py` | 三张卡边界栏均 PASS，矩阵 8×4 |
+| AC3 不出现任何真实机构名称 | 全文（含页眉页脚、PDF、Markdown） | `python scripts/check_real_names.py` | `合计命中 == 0` PASS |
 
 ## 已知限制
 

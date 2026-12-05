@@ -1,0 +1,40 @@
+====================================================================
+匿名可读性实测（请求不带任何凭据）
+====================================================================
+时间: 2026-12-05 21:44:02 +0800
+仓库: https://github.com/liaoyuqing/clawhunt-2279-partner-portraits
+
+[1] codeload tar.gz 分支归档
+  请求: https://codeload.github.com/liaoyuqing/clawhunt-2279-partner-portraits/tar.gz/refs/heads/main
+  结果: HTTP 200，956734 字节（通道: urllib 第 1 次）
+  判定: PASS 匿名可下载
+
+[2] raw.githubusercontent.com README.md
+  请求: https://raw.githubusercontent.com/liaoyuqing/clawhunt-2279-partner-portraits/main/README.md
+  结果: HTTP 200，7804 字节（通道: curl 回退（urllib 连续 3 次失败: URLError(ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))））
+  判定: PASS 匿名可读
+
+[3] 压缩包内容抽样
+  文件条目数: 24
+  抽样前 10 条:
+    clawhunt-2279-partner-portraits-main
+    clawhunt-2279-partner-portraits-main/.gitignore
+    clawhunt-2279-partner-portraits-main/README.md
+    clawhunt-2279-partner-portraits-main/content
+    clawhunt-2279-partner-portraits-main/content/partner-portraits.json
+    clawhunt-2279-partner-portraits-main/deliverables
+    clawhunt-2279-partner-portraits-main/deliverables/partner-portraits-and-boundaries.docx
+    clawhunt-2279-partner-portraits-main/deliverables/partner-portraits-and-boundaries.pdf
+    clawhunt-2279-partner-portraits-main/docs
+    clawhunt-2279-partner-portraits-main/docs/checks
+  含 docx: True / 含 pdf: True / 含 README: True / 含 tests: True
+  判定: PASS 交付物在归档内
+
+[4] README 内容与本地一致
+  README 首行: # clawhunt-2279-partner-portraits
+  远端字符数: 4779 / 本地字符数: 5731
+  判定: FAIL
+
+====================================================================
+结论: FAIL，失败项: readme-content
+====================================================================
