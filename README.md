@@ -21,6 +21,7 @@
 | `scripts/check_real_names.py` | AC3 自检：真实机构名黑名单零命中 |
 | `scripts/verify_anonymous_access.py` | 匿名可读性实测：codeload 归档 + raw README 均需 200 |
 | `scripts/render_preview.py` | 把 PDF 渲染成逐页 PNG，供版式目检 |
+| `scripts/compare_remote.py` | 用解包后的远端归档与本地逐项比对内容 |
 | `docs/checks/` | 上述自检、测试与匿名可读性实测的真实输出（证据） |
 
 ## 文档结构
@@ -109,7 +110,8 @@ python -m pytest tests -q
 │   ├── check_structure.py            # 结构自检（AC1 / AC2）
 │   ├── check_real_names.py           # 真实机构名自检（AC3）
 │   ├── verify_anonymous_access.py    # 匿名可读性实测（codeload + raw）
-│   └── render_preview.py             # PDF -> 逐页 PNG
+│   ├── render_preview.py             # PDF -> 逐页 PNG
+│   └── compare_remote.py             # 本地与远端归档内容比对
 └── tests/
     ├── fixtures/real_name_blacklist.txt
     ├── test_structure.py
@@ -166,3 +168,16 @@ mock 示例（`content/mock/partner_match.json` 未随仓提供，字段形状�
 
 - 仓库：<https://github.com/liaoyuqing/clawhunt-2279-partner-portraits>
 - 默认分支：`main`
+- HEAD：`74fb7db3a2c636535e54035d7c351bff3e6d416f`
+- 文件数：31（不含目录条目）
+- 匿名可读：codeload 归档与 raw README 均实测 200，见 `docs/checks/anonymous-access.txt`
+
+## 远端一致性复核
+
+```powershell
+curl.exe -sS -o repo.tar.gz https://codeload.github.com/liaoyuqing/clawhunt-2279-partner-portraits/tar.gz/refs/heads/main
+tar.exe -xzf repo.tar.gz -C .
+python scripts/compare_remote.py ./clawhunt-2279-partner-portraits-main
+```
+
+预期 `结论: PASS，本地与远端交付内容一致`。docx 二进制含构建时间戳，因此比对的是正文与表格文本（6056 字符），不比对字节。
